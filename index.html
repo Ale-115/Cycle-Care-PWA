@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your menstrual cycle phase with Cycle Care" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cycle Care" />
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192x192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Cycle Care</title>
+</head>
+<body>
+
+  <!-- =====================
+       HEADER — logo only, white background
+       ===================== -->
+  <header class="header">
+    <img
+      src="cyclecare-logo.svg"
+      alt="Cycle Care"
+      class="header-logo"
+      onerror="this.style.display='none'"
+    />
+  </header>
+
+  <main class="app-main">
+
+    <!-- =====================
+         TOP SECTION:
+         Subtle date + inline input + button
+         This is the FIRST thing the user sees
+         ===================== -->
+    <section class="top-section">
+
+      <!-- Subtle current date -->
+      <p class="today-label" id="today-label">–</p>
+
+      <!-- Inline input + button row -->
+      <div class="input-row">
+        <input
+          type="date"
+          id="period-date"
+          class="date-input"
+          aria-label="First day of last period"
+        />
+        <button class="btn-check" onclick="checkPhase()">
+          Check
+        </button>
+      </div>
+
+      <p class="input-hint">Enter the first day of your last period</p>
+
+    </section>
+
+    <!-- =====================
+         CYCLE WHEEL
+         ===================== -->
+    <section class="wheel-section">
+      <div class="wheel-container">
+        <canvas id="cycleWheel" width="300" height="300" aria-label="28-day cycle wheel"></canvas>
+
+        <!-- Center: Day X of 28 + Phase name only -->
+        <div class="wheel-center" id="wheelCenter">
+          <p class="wc-day"   id="wc-day">–</p>
+          <p class="wc-phase" id="wc-phase">Your Cycle</p>
+        </div>
+      </div>
+
+      <!-- Phase legend -->
+      <div class="wheel-legend">
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#E8A0B4;"></span>Menstrual
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#B8A9D9;"></span>Follicular
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#7BA4E8;"></span>Ovulatory
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot" style="background:#A8C8E8;"></span>Luteal
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================
+         RESULT CARD
+         ===================== -->
+    <section class="card result-card" id="result-card" style="display:none;" aria-live="polite">
+      <div class="result-row">
+        <div class="result-emoji-box">
+          <span class="result-emoji" id="result-emoji">🌙</span>
+        </div>
+        <div class="result-text">
+          <h2 class="result-phase" id="result-phase-name">–</h2>
+          <p class="result-short" id="result-short">–</p>
+        </div>
+      </div>
+      <button class="btn-learn" onclick="toggleLearnMore()">
+        Learn more about your phase
+        <span class="learn-arrow" id="learn-arrow">↓</span>
+      </button>
+      <div class="full-info" id="full-info">
+        <p id="result-full">–</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Cycle Care &nbsp;·&nbsp; Made with 💜</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

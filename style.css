@@ -1,0 +1,363 @@
+/* =============================================
+   CYCLE CARE – style.css  v4
+   Changes vs v3:
+   · Header: white bg, logo only, no decoration
+   · Input + button on same row (top of app)
+   · Subtle date label above input
+   · Wheel center: day + phase name only (no emoji)
+   · Everything else unchanged
+   ============================================= */
+
+/* ---- VARIABLES ---- */
+:root {
+  --blue-dark:   #0B1956;
+  --blue:        #5785E7;
+  --blue-soft:   #7BA4E8;
+  --pink:        #FB9EBB;
+  --pink-soft:   #FBBDD1;
+  --white:       #ffffff;
+  --bg:          #F6F5FC;
+  --border:      #EAEAF5;
+  --text-dark:   #0B1956;
+  --text-mid:    #555580;
+  --text-light:  #9898B8;
+  --shadow-sm:   0 2px 12px rgba(87,133,231,0.09);
+  --radius-card: 20px;
+  --radius-sm:   14px;
+  --ease:        0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ---- RESET ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   HEADER — white, logo only, no decoration
+   ============================================= */
+.header {
+  width: 100%;
+  max-width: 480px;
+  background: var(--white);
+  padding: 20px 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-logo {
+  height: 100px;
+  width: auto;
+}
+
+/* =============================================
+   MAIN WRAPPER
+   ============================================= */
+.app-main {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--bg);
+}
+
+/* =============================================
+   TOP SECTION — date hint + inline input+button
+   ============================================= */
+.top-section {
+  background: var(--white);
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Subtle today date */
+.today-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-light);
+  letter-spacing: 0.02em;
+}
+
+/* Input + button on same horizontal line */
+.input-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.date-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: var(--bg);
+  outline: none;
+  transition: border-color var(--ease), background var(--ease);
+  -webkit-appearance: none;
+  min-width: 0; /* allows flex shrink */
+}
+.date-input:focus {
+  border-color: var(--blue);
+  background: var(--white);
+}
+
+.btn-check {
+  flex-shrink: 0;
+  padding: 12px 22px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--pink) 100%);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 16px rgba(87,133,231,0.28);
+  transition: all var(--ease);
+  white-space: nowrap;
+}
+.btn-check:hover  { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(87,133,231,0.38); }
+.btn-check:active { transform: translateY(0); }
+
+/* Small helper text below input row */
+.input-hint {
+  font-size: 0.72rem;
+  color: var(--text-dark);
+  font-weight: 400;
+}
+
+/* =============================================
+   SHARED CARD
+   ============================================= */
+.card {
+  background: var(--white);
+  margin: 14px 16px 0;
+  border-radius: var(--radius-card);
+  padding: 20px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* =============================================
+   WHEEL SECTION
+   ============================================= */
+.wheel-section {
+  padding: 24px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.wheel-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+canvas#cycleWheel {
+  display: block;
+  filter: drop-shadow(0 8px 24px rgba(87,133,231,0.18));
+}
+
+/* Center overlay — day + phase name only */
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 8px rgba(255,255,255,0.85),
+              0 4px 20px rgba(87,133,231,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  gap: 4px;
+}
+
+/* "Day 12 of 28" — main text */
+.wc-day {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  line-height: 1.2;
+}
+
+/* Phase name — secondary text */
+.wc-phase {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: 0.03em;
+}
+
+/* Legend row */
+.wheel-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   RESULT CARD
+   ============================================= */
+.result-card {
+  animation: fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.result-emoji-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(87,133,231,0.10), rgba(251,158,187,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.result-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  animation: softPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.10); }
+}
+
+.result-phase {
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 5px;
+}
+
+.result-short {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.55;
+}
+
+.btn-learn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius-sm);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--ease);
+}
+.btn-learn:hover {
+  background: linear-gradient(90deg, var(--blue), var(--pink));
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(87,133,231,0.25);
+}
+
+.learn-arrow { font-size: 1rem; }
+
+.full-info {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+}
+.full-info.open { max-height: 200px; padding-top: 16px; }
+
+.full-info p {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  background: linear-gradient(135deg, #EEF3FF, #FEF0F5);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  padding: 20px 20px 36px;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 24px;
+}
+
+/* =============================================
+   DESKTOP CONTAINMENT
+   ============================================= */
+@media (min-width: 520px) {
+  .header,
+  .app-main,
+  .footer {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+}
